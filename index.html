@@ -207,7 +207,7 @@ function listen() {
 
         else {
 
-            speak("I heard you say " + command);
+           askCyberon(command);
         }
     };
 
@@ -225,8 +225,33 @@ function listen() {
 
     recognition.start();
 }
+async function askCyberon(message) {
+    try {
+        const response = await fetch("http://127.0.0.1:5000/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: message })
+        });
 
+        const data = await response.json();
+
+        if (data.reply) {
+            speak(data.reply);
+            document.getElementById("status").innerText = data.reply;
+        } else {
+            document.getElementById("status").innerText =
+                data.error || "AI response unavailable";
+        }
+
+    } catch (error) {
+        document.getElementById("status").innerText =
+            "Backend connection failed";
+    }
+}
 </script>
 
 </body>
+
 </html>
