@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C.Y.B.E.R.O.N AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #020817;
+    color: #00eaff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 40px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px #00eaff;
+}
+
+.subtitle {
+    color: #8bbcff;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.core {
+    width: 180px;
+    height: 180px;
+    border: 3px solid #00eaff;
+    border-radius: 50%;
+    margin: 55px auto 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 25px #00eaff;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 65px #007bff;
+    }
+}
+
+button {
+    background: #00d9ff;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin: 8px;
+}
+
+#status {
+    margin-top: 25px;
+    color: #8bbcff;
+    padding: 10px;
+}
+
+.panel {
+    border: 1px solid #087b9e;
+    border-radius: 12px;
+    margin: 30px 20px;
+    padding: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>C.Y.B.E.R.O.N</h1>
+
+<p class="subtitle">
+ADVANCED ARTIFICIAL INTELLIGENCE
+</p>
+
+<div class="core">
+    <span>CYBERON</span>
+</div>
+
+<div class="panel">
+    <h3>SYSTEM STATUS</h3>
+    <p>AI CORE : ONLINE</p>
+    <p>INTERFACE : ACTIVE</p>
+    <p>VOICE : READY</p>
+    <p id="micStatus">MICROPHONE : STANDBY</p>
+</div>
+
+<button onclick="activate()">
+ACTIVATE CYBERON
+</button>
+
+<button onclick="speakTest()">
+VOICE TEST
+</button>
+
+<button onclick="listen()">
+🎙️ TALK TO CYBERON
+</button>
+
+<p id="status">SYSTEM STANDBY</p>
+
+<script>
+
+function speak(text) {
+
+    window.speechSynthesis.cancel();
+
+    let msg = new SpeechSynthesisUtterance(text);
+
+    msg.lang = "en-IN";
+    msg.rate = 0.9;
+
+    window.speechSynthesis.speak(msg);
+}
+
+function speakTest() {
+    speak("Welcome back, Soham ji. I am Cyberon. Your personal assistant.");
+}
+
+function activate() {
+
+    document.getElementById("status").innerText =
+    "CYBERON SYSTEM ACTIVATED";
+
+    speak("Welcome back, Soham ji. All systems are ready.");
+}
+
+function listen() {
+
+    const Recognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+
+        document.getElementById("status").innerText =
+        "VOICE RECOGNITION NOT SUPPORTED";
+
+        speak("Sorry Soham ji. Voice recognition is not supported in this browser.");
+
+        return;
+    }
+
+    let recognition = new Recognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = function() {
+
+        document.getElementById("micStatus").innerText =
+        "MICROPHONE : LISTENING";
+
+        document.getElementById("status").innerText =
+        "CYBERON IS LISTENING...";
+    };
+
+    recognition.onresult = function(event) {
+
+        let command =
+        event.results[0][0].transcript.toLowerCase();
+
+        document.getElementById("status").innerText =
+        "YOU SAID: " + command;
+
+        if (command.includes("hello")) {
+
+            speak("Hello Soham ji. How can I help you?");
+        }
+
+        else if (command.includes("your name")) {
+
+            speak("My name is Cyberon.");
+        }
+
+        else if (command.includes("time")) {
+
+            speak("The time is " +
+            new Date().toLocaleTimeString());
+        }
+
+        else if (command.includes("how are you")) {
+
+            speak("I am fully operational, Soham ji.");
+        }
+
+        else if (command.includes("who am i")) {
+
+            speak("You are Soham Santosh Mitkar.");
+        }
+
+        else if (command.includes("stop")) {
+
+            speak("Voice system stopped.");
+        }
+
+        else {
+
+            speak("I heard you say " + command);
+        }
+    };
+
+    recognition.onerror = function(event) {
+
+        document.getElementById("status").innerText =
+        "MIC ERROR: " + event.error;
+    };
+
+    recognition.onend = function() {
+
+        document.getElementById("micStatus").innerText =
+        "MICROPHONE : STANDBY";
+    };
+
+    recognition.start();
+}
+
+</script>
+
+</body>
+</html>
